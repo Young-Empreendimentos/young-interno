@@ -31,14 +31,21 @@ export function AppCard({ app }: { app: AppEntry }) {
         <div className="flex size-11 items-center justify-center rounded-lg bg-young-orange/12 text-young-orange transition group-hover:bg-young-orange group-hover:text-young-black">
           <Icon className="size-5" strokeWidth={2} />
         </div>
-        {!disabled && (
-          <ArrowUpRight className="size-4 text-young-gray-light/30 transition group-hover:text-young-orange" />
-        )}
-        {statusLabel && (
-          <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-young-gray-light/60">
-            {statusLabel}
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {app.badge && (
+            <span className="rounded-full border border-young-orange/40 bg-young-orange/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-young-orange">
+              {app.badge}
+            </span>
+          )}
+          {statusLabel && (
+            <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-young-gray-light/60">
+              {statusLabel}
+            </span>
+          )}
+          {!disabled && (
+            <ArrowUpRight className="size-4 text-young-gray-light/30 transition group-hover:text-young-orange" />
+          )}
+        </div>
       </div>
 
       <div>

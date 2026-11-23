@@ -1,6 +1,7 @@
 import {
   BarChart3,
   Calculator,
+  Coins,
   CreditCard,
   Database,
   DraftingCompass,
@@ -48,6 +49,8 @@ export interface AppEntry {
   icon: LucideIcon
   category: AppCategory['id']
   status: AppStatus
+  /** Selo curto no canto do card (ex.: 'Externos'). */
+  badge?: string
   /** Tecnologia/hospedagem — informativo. */
   tech?: string
   /**
@@ -134,6 +137,17 @@ export const APPS: AppEntry[] = [
     icon: SlidersHorizontal,
     category: 'comercial',
     status: 'ativo',
+    tech: 'Lovable',
+  },
+  {
+    id: 'simulacao-corretores',
+    name: 'Simulação Corretores',
+    description: 'Simulador de propostas para corretores externos.',
+    url: 'https://simulacaocorretores.youngempreendimentos.com.br/',
+    icon: Coins,
+    category: 'comercial',
+    status: 'ativo',
+    badge: 'Externos',
     tech: 'Lovable',
   },
   {
