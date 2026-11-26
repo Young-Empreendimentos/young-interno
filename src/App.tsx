@@ -1,4 +1,3 @@
-import { Loader2 } from 'lucide-react'
 import { useAuth } from './context/AuthProvider'
 import { isAllowedEmail } from './config/access'
 import { Login } from './pages/Login'
@@ -10,8 +9,8 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-young-orange" />
+      <div className="app-loader">
+        <span className="spin" />
       </div>
     )
   }

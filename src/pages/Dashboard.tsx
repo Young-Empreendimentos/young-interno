@@ -4,10 +4,9 @@ import { APPS, CATEGORIES, type AppEntry } from '../config/apps'
 import { Header } from '../components/Header'
 import { SearchBar } from '../components/SearchBar'
 import { AppCard } from '../components/AppCard'
+import { Logo } from '../components/Logo'
 
 function normalize(s: string) {
-  // Remove acentos para busca "sem acento": normaliza e tira os
-  // diacríticos combinantes (U+0300–U+036F).
   return s
     .toLowerCase()
     .normalize('NFD')
@@ -35,54 +34,52 @@ export function Dashboard() {
   )
 
   return (
-    <div className="min-h-screen">
+    <div>
       <Header />
 
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
-        {/* Busca */}
-        <section className="bg-young-glow -mx-4 mb-8 rounded-2xl px-4 py-6 sm:mx-0 sm:px-8">
+      <main className="wrap gut">
+        <section className="intro">
+          <span className="eyebrow">Sistemas Young</span>
+          <h1>
+            Tudo da Young,
+            <br />
+            num só lugar<span className="dot">.</span>
+          </h1>
+          <p>Acesso centralizado aos sistemas internos. Escolha abaixo ou use a busca.</p>
           <SearchBar value={query} onChange={setQuery} />
         </section>
 
-        {/* Grupos */}
         {grouped.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-20 text-center">
-            <SearchX className="size-8 text-young-gray-light/30" />
-            <p className="text-sm text-young-gray-light/50">
-              Nenhuma aplicação encontrada para “{query}”.
-            </p>
+          <div className="empty">
+            <SearchX />
+            <p>Nenhum sistema encontrado para “{query}”.</p>
           </div>
         ) : (
-          <div className="space-y-10">
-            {grouped.map((group) => (
-              <section key={group.id}>
-                <div className="mb-4 flex items-center gap-3">
-                  <span
-                    className="size-2.5 rounded-full"
-                    style={{ backgroundColor: group.accent }}
-                  />
-                  <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-young-gray-light/70">
-                    {group.label}
-                  </h2>
-                  <span className="text-xs text-young-gray-light/30">
-                    {group.apps.length}
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.apps.map((app) => (
-                    <AppCard key={app.id} app={app} />
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
+          grouped.map((group) => (
+            <section className="section" key={group.id}>
+              <div className="section-head">
+                <span className="bar" />
+                <h2>{group.label}</h2>
+                <span className="count num">{group.apps.length}</span>
+                <span className="rule" />
+              </div>
+              <div className="grid">
+                {group.apps.map((app) => (
+                  <AppCard key={app.id} app={app} />
+                ))}
+              </div>
+            </section>
+          ))
         )}
       </main>
 
-      <footer className="border-t border-border py-6 text-center">
-        <p className="font-display text-xs tracking-wide text-young-gray-light/30">
-          Young Empreendimentos · Valorizando sonhos, construindo o futuro.
-        </p>
+      <footer className="site-footer">
+        <div className="wrap gut">
+          <p>Valorizando sonhos, construindo o futuro.</p>
+          <span className="yy">
+            <Logo variant="y" />
+          </span>
+        </div>
       </footer>
     </div>
   )

@@ -1,41 +1,51 @@
-import { useState } from 'react'
-
-interface LogoProps {
-  /** Altura em px. */
-  size?: number
-  /** Força o uso do wordmark textual, ignorando o arquivo oficial. */
-  forceWordmark?: boolean
-  className?: string
-}
-
 /**
- * Renderiza a logo oficial em `/logo.svg` (coloque o arquivo do Guia de Marca
- * em `public/logo.svg`). Enquanto o arquivo não existir, cai num wordmark
- * textual "young." no estilo da marca (Space Grotesk + laranja).
+ * Logo oficial da Young.
+ * - variant="wordmark": lockup "Young" (Y + oung). Herda a cor via `currentColor`.
+ * - variant="y": só o símbolo "Y". Herda a cor via `currentColor`.
+ * A cor vem do elemento pai (ex.: branco no masthead, laranja no rodapé).
  */
-export function Logo({ size = 32, forceWordmark = false, className = '' }: LogoProps) {
-  const [useFallback, setUseFallback] = useState(forceWordmark)
-
-  if (!useFallback) {
+export function Logo({
+  variant = 'wordmark',
+  className = '',
+}: {
+  variant?: 'wordmark' | 'y'
+  className?: string
+}) {
+  if (variant === 'y') {
     return (
-      <img
-        src="/logo.svg"
-        alt="Young Empreendimentos"
-        height={size}
-        style={{ height: size, width: 'auto' }}
+      <svg
+        viewBox="0 0.257 71.5 92.486"
+        xmlns="http://www.w3.org/2000/svg"
         className={className}
-        onError={() => setUseFallback(true)}
-      />
+        role="img"
+        aria-label="Young"
+      >
+        <g fill="currentColor">
+          <path d="m31.907 53.149-17.643-.045L0 17.871h17.589l14.318 35.278Z" />
+          <path d="m31.907 53.149 8.796 21.805v.003L33.5 92.743H15.908L31.907 53.15Z" />
+          <path d="m49.546 53.104-17.64.045L53.35.257h17.592L49.546 53.104Z" />
+        </g>
+      </svg>
     )
   }
-
   return (
-    <span
-      className={`font-display font-bold leading-none tracking-tight ${className}`}
-      style={{ fontSize: size * 0.9 }}
+    <svg
+      viewBox="0 0.257 188 92.486"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      role="img"
+      aria-label="Young"
     >
-      <span className="text-young-gray-lighter">young</span>
-      <span className="text-young-orange">.</span>
-    </span>
+      <g fill="currentColor">
+        <path d="M95.546 55.913h-4.98v-9.075l-8.981-17.286h5.545l5.586 11.297h.686l5.587-11.296h5.544l-8.987 17.285v9.075Z" />
+        <path d="M111.925 56.441a10.925 10.925 0 0 1-5.024-1.131 8.503 8.503 0 0 1-3.511-3.277c-.856-1.43-1.284-3.149-1.284-5.157v-.602c0-2.008.428-3.73 1.284-5.158a8.445 8.445 0 0 1 3.511-3.276 11.705 11.705 0 0 1 10.038 0 8.474 8.474 0 0 1 3.51 3.276c.856 1.431 1.284 3.15 1.284 5.158v.612c0 2.008-.428 3.729-1.284 5.157a8.478 8.478 0 0 1-3.51 3.277 10.972 10.972 0 0 1-5.014 1.121Zm0-4.216c1.459 0 2.666-.472 3.621-1.413.955-.94 1.434-2.288 1.434-4.044v-.376c0-1.757-.472-3.105-1.414-4.045-.943-.94-2.156-1.41-3.641-1.412-1.46 0-2.667.471-3.626 1.412-.955.94-1.434 2.288-1.434 4.045v.376c0 1.756.479 3.104 1.434 4.044.955.94 2.163 1.41 3.626 1.41v.003Z" />
+        <path d="M132.11 56.215c-1.46 0-2.737-.331-3.829-.997a6.765 6.765 0 0 1-2.549-2.77 8.833 8.833 0 0 1-.907-4.067V37.234h4.755v10.77c0 1.406.345 2.461 1.038 3.166.694.7 1.68 1.051 2.964 1.051 1.46 0 2.594-.484 3.405-1.456.811-.97 1.214-2.318 1.207-4.045v-9.486h4.756v18.678h-4.689v-2.447h-.68c-.303.627-.869 1.243-1.699 1.845-.83.602-2.089.905-3.772.905Z" />
+        <path d="M151.844 55.913h-4.752V37.234h4.679v2.448h.68c.3-.653.866-1.275 1.696-1.864.831-.59 2.089-.887 3.775-.887 1.46 0 2.734.332 3.83.998a6.8 6.8 0 0 1 2.545 2.75c.604 1.167.907 2.528.907 4.087v11.147h-4.752v-10.77c0-1.403-.345-2.458-1.038-3.166-.693-.707-1.68-1.058-2.964-1.055-1.46 0-2.597.485-3.405 1.457-.808.969-1.21 2.317-1.207 4.044l.01 9.49h-.004Z" />
+        <path d="M168.297 46.65v-.603c0-1.957.39-3.633 1.169-5.026a8.185 8.185 0 0 1 3.114-3.194 8.427 8.427 0 0 1 4.245-1.112c1.712 0 3.008.302 3.89.905.881.602 1.523 1.23 1.926 1.884h.68V37.24H188v21.996c0 1.281-.377 2.304-1.134 3.073-.757.768-1.766 1.147-3.024 1.138h-12.53v-4.144h10.859c.706 0 1.057-.376 1.057-1.132v-4.85h-.68a5.946 5.946 0 0 1-1.057 1.223c-.53.46-1.147.81-1.811 1.036-.757.277-1.712.414-2.868.414a8.396 8.396 0 0 1-4.245-1.112 8.203 8.203 0 0 1-3.114-3.2c-.77-1.393-1.153-3.07-1.156-5.03v-.003Zm9.888 5.199c1.46 0 2.68-.466 3.66-1.393.981-.931 1.473-2.235 1.473-3.918v-.376c0-1.705-.486-3.018-1.46-3.936-.971-.918-2.197-1.377-3.679-1.374-1.46 0-2.68.459-3.66 1.374-.981.918-1.473 2.228-1.473 3.936v.376c0 1.683.492 2.987 1.473 3.918.98.927 2.203 1.392 3.663 1.392h.003Z" />
+        <path d="m31.907 53.149-17.643-.045L0 17.871h17.589l14.318 35.278Z" />
+        <path d="m31.907 53.149 8.796 21.805v.003L33.5 92.743H15.908L31.907 53.15Z" />
+        <path d="m49.546 53.104-17.64.045L53.35.257h17.592L49.546 53.104Z" />
+      </g>
+    </svg>
   )
 }

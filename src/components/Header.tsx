@@ -17,29 +17,23 @@ export function Header() {
     .join('')
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-young-black/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <Logo size={28} />
-          <span className="hidden text-sm font-medium text-young-gray-light/50 sm:inline">
-            / Portal Interno
+    <header className="masthead">
+      <div className="wrap gut">
+        <div className="brand">
+          <span className="logo">
+            <Logo variant="wordmark" />
           </span>
+          <span className="tag">Portal Interno</span>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden text-right sm:block">
-            <p className="text-sm font-medium text-young-gray-lighter capitalize">{nome}</p>
-            <p className="text-xs text-young-gray-light/50">{user?.email}</p>
+        <div className="mast-r">
+          <div className="who">
+            <div className="nm">{nome}</div>
+            <div className="em">{user?.email}</div>
           </div>
-          <div className="flex size-9 items-center justify-center rounded-full bg-young-orange/15 font-display text-sm font-semibold text-young-orange">
-            {iniciais}
-          </div>
-          <button
-            onClick={() => void signOut()}
-            title="Sair"
-            className="flex size-9 items-center justify-center rounded-full border border-border text-young-gray-light/70 transition hover:border-young-orange/50 hover:text-young-orange"
-          >
-            <LogOut className="size-4" />
+          <div className="av">{iniciais}</div>
+          <button className="ic" title="Sair" onClick={() => void signOut()}>
+            <LogOut />
           </button>
         </div>
       </div>

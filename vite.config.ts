@@ -1,13 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
   // Caminhos relativos: o build funciona tanto na URL padrão do Pages
   // (usuario.github.io/repo) quanto no domínio próprio (na raiz).
   base: './',
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   server: {
     port: 5173,
     host: true,
