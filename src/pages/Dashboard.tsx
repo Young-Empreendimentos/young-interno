@@ -4,6 +4,7 @@ import { APPS, CATEGORIES, type AppEntry } from '../config/apps'
 import { Header } from '../components/Header'
 import { SearchBar } from '../components/SearchBar'
 import { AppCard } from '../components/AppCard'
+import { Avisos } from '../components/Avisos'
 import { Logo } from '../components/Logo'
 
 function normalize(s: string) {
@@ -48,6 +49,8 @@ export function Dashboard() {
           <p>Acesso centralizado aos sistemas internos. Escolha abaixo ou use a busca.</p>
           <SearchBar value={query} onChange={setQuery} />
         </section>
+
+        <Avisos />
 
         {grouped.length === 0 ? (
           <div className="empty">
