@@ -15,6 +15,14 @@
     <link rel="stylesheet" href="/fonts/inter-fonts.css" />
 
     <title>Young Interno</title>
+
+    <!-- Aplica o tema salvo antes de renderizar (padrão: claro). Evita flash. -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
